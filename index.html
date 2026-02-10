@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Pelanggaran SMASA - SMA Negeri 1 Magetan</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #cc0000;
+            --secondary: #b30000;
+            --accent: #ff3333;
+            --light: #fff5f5;
+            --dark: #1a1a1a;
+            --gray: #666666;
+            --success: #28a745;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(204, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #fcfcfc;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Components --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(204, 0, 0, 0.4);
+            background: var(--secondary);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            transform: none;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--light);
+            transform: translateY(-2px);
+        }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 50px;
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+        }
+
+        .brand-info h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-info p {
+            font-size: 0.75rem;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            position: relative;
+            height: 80vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(179, 0, 0, 0.8), rgba(179, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* --- Login Section --- */
+        #login-section {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+
+        .login-card {
+            background: white;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary);
+        }
+
+        .login-card h3 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            display: none;
+            border-left: 5px solid;
+        }
+
+        .alert-danger {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-left-color: #ef4444;
+        }
+
+        .alert-success {
+            background-color: #dcfce7;
+            color: #166534;
+            border-left-color: #22c55e;
+        }
+
+        .alert-warning {
+            background-color: #fffbeb;
+            color: #92400e;
+            border-left-color: #f59e0b;
+        }
+
+        /* --- Dashboard --- */
+        #dashboard-section {
+            display: none;
+            padding: 40px 0;
+            min-height: 100vh;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .user-welcome h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .dashboard-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar-menu {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: var(--gray);
+            text-decoration: none;
+            margin-bottom: 5px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            background: transparent;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+
+        .menu-item.active {
+            font-weight: 700;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Content Cards & Tables --- */
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .info-card h4 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            padding: 15px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table th {
+            background-color: var(--primary);
+            color: white;
+            text-align: left;
+            padding: 12px 15px;
+            font-size: 0.9rem;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .bg-ringan { background-color: #3b82f6; }
+        .bg-sedang { background-color: #f59e0b; }
+        .bg-berat { background-color: #ef4444; }
+        .bg-sangat-berat { background-color: #7f1d1d; }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo-area img {
+            height: 60px;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo-area p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        .footer-links h5 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        /* --- Loading Spinner --- */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .dashboard-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                padding: 10px;
+                gap: 10px;
+                white-space: nowrap;
+            }
+            .menu-item {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            nav ul.show {
+                display: flex;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-area">
+                <img src="https://smasa-magetan.sch.id/wp-content/uploads/2023/06/LOGO-SMA-NEGERI-1-MAGETAN-258x300.png" alt="Logo SMASA" class="logo-img">
+                <div class="brand-info">
+                    <h1>E-Pelanggaran SMASA</h1>
+                    <p>"We Are The Leader Not Follower"</p>
+                </div>
+            </div>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#login-section">Login</a></li>
+                    <li><a href="https://smasa-magetan.sch.id" target="_blank">Tentang Sekolah</a></li>
+                    <li><a href="https://smasa-magetan.sch.id/profil/" target="_blank">Peraturan</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-toggle" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="container hero-content">
+            <h2>Sistem E-Pelanggaran SMASA Magetan</h2>
+            <p>Digitalisasi pemantauan disiplin siswa untuk mewujudkan generasi pemimpin yang berintegritas sesuai visi SMA Negeri 1 Magetan.</p>
+            <div class="hero-btns">
+                <a href="#login-section" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Login ke Sistem</a>
+                <a href="#tab-peraturan" class="btn btn-outline" style="color: white; border-color: white;"><i class="fa-solid fa-book"></i> Lihat Peraturan</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Section -->
+    <section id="login-section">
+        <div class="container">
+            <div class="login-card">
+                <h3><i class="fa-solid fa-user-lock"></i> Portal Login</h3>
+                <div id="login-alert" class="alert alert-danger">
+                    <i class="fa-solid fa-circle-exclamation"></i> Password yang Anda masukkan salah!
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Tipe Pengguna</label>
+                        <select class="form-control" id="user-type">
+                            <option value="Guru">Guru / Staf</option>
+                            <option value="Admin">Administrator</option>
+                            <option value="Siswa">Siswa</option>
+                            <option value="Ortu">Orang Tua</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Email / NIP / NISN</label>
+                        <input type="text" class="form-control" placeholder="Masukkan ID Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-control" id="password" placeholder="Masukkan Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        Masuk Ke Dashboard
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard-section">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="user-welcome">
+                    <h2 id="welcome-text">Selamat Datang, Admin</h2>
+                    <p>SMASA Magetan • <span id="current-date"></span></p>
+                </div>
+                <button class="btn btn-outline" id="logout-btn">
+                    <i class="fa-solid fa-power-off"></i> Keluar
+                </button>
+            </div>
+
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <aside class="sidebar-menu">
+                    <button class="menu-item active" onclick="showTab('tab-profil')">
+                        <i class="fa-solid fa-school"></i> Profil Sekolah
+                    </button>
+                    <button class="menu-item" onclick="showTab('tab-peraturan')">
+                        <i class="fa-solid fa-gavel"></i> Daftar Peraturan
+                    </button>
+                    <button class="menu-item" onclick="showTab('tab-input')">
+                        <i class="fa-solid fa-pen-to-square"></i> Input Pelanggaran
+                    </button>
+                    <button class="menu-item" onclick="showTab('tab-data')">
+                        <i class="fa-solid fa-database"></i> Data Pelanggaran
+                    </button>
+                    <button class="menu-item" onclick="showTab('tab-laporan')">
+                        <i class="fa-solid fa-file-export"></i> Laporan
+                    </button>
+                </aside>
+
+                <!-- Content Area -->
+                <main class="dashboard-content">
+                    
+                    <!-- Tab Profil Sekolah -->
+                    <div id="tab-profil" class="tab-content active">
+                        <div class="info-card">
+                            <h4><i class="fa-solid fa-circle-info"></i> Identitas Sekolah</h4>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">NPSN</span>
+                                    <span class="stat-value">20509318</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Akreditasi</span>
+                                    <span class="stat-value">A (Nilai: 92)</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Kepala Sekolah</span>
+                                    <span class="stat-value">Aris Sudarmono, M.Pd.</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Didirikan</span>
+                                    <span class="stat-value">1 Agustus 1961</span>
+                                </div>
+                            </div>
+                            <div style="margin-top: 20px;">
+                                <p><strong>Slogan:</strong> "We Are The Leader Not Follower"</p>
+                                <p><strong>Alamat:</strong> Jl. Monginsidi No. 24, Selosari, Magetan, Jawa Timur</p>
+                                <p><strong>Telepon:</strong> (0351) 895054</p>
+                                <p><strong>Peringkat Nasional:</strong> ke-592 (LTMPT 2022)</p>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h4><i class="fa-solid fa-graduation-cap"></i> Alumni Ternama</h4>
+                            <p>Agus Rahardjo (Eks Ketua KPK), Siti Choiriana, Suprawoto (Bupati Magetan 2018-2023), Gilbert Audric.</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4><i class="fa-solid fa-building"></i> Fasilitas & Keunggulan</h4>
+                            <ul>
+                                <li>Laboratorium (Fisika, Kimia, Biologi, Komputer, Bahasa)</li>
+                                <li>Perpustakaan Digital & Masjid Al-Hakim</li>
+                                <li>Lapangan Basket, Voli, Tenis & Aula Graha Smasa</li>
+                                <li>Ruang Kelas Ber-AC & Kurikulum Merdeka</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Tab Daftar Peraturan -->
+                    <div id="tab-peraturan" class="tab-content">
+                        <div class="info-card">
+                            <h4><i class="fa-solid fa-list-check"></i> Klasifikasi Pelanggaran & Sanksi</h4>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Kategori</th>
+                                            <th>Contoh Pelanggaran</th>
+                                            <th>Sanksi / Tindakan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><span class="badge bg-ringan">RINGAN</span></td>
+                                            <td>Seragam tidak lengkap, atribut tidak sesuai</td>
+                                            <td>Peringatan lisan, catatan, tugas kebersihan</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="badge bg-sedang">SEDANG</span></td>
+                                            <td>Keterlambatan >15 menit, makan di kelas</td>
+                                            <td>Peringatan tertulis, pemanggilan orang tua</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="badge bg-berat">BERAT</span></td>
+                                            <td>Menggunakan HP saat pelajaran, bolos</td>
+                                            <td>Skorsing 1-3 hari, penahanan HP</td>
+                                        </tr>
+                                        <tr>
+                                            <td><span class="badge bg-sangat-berat">SANGAT BERAT</span></td>
+                                            <td>Bullying, merokok, melawan guru</td>
+                                            <td>Skorsing >3 hari, rapat dewan guru</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Input Pelanggaran -->
+                    <div id="tab-input" class="tab-content">
+                        <div class="info-card">
+                            <h4><i class="fa-solid fa-plus-circle"></i> Formulir Pencatatan Pelanggaran</h4>
+                            
+                            <!-- Status Alerts -->
+                            <div id="form-alert-container">
+                                <div id="success-alert" class="alert alert-success">
+                                    <i class="fa-solid fa-circle-check"></i> Data pelanggaran berhasil disimpan ke Google Sheets!
+                                </div>
+                                <div id="error-alert" class="alert alert-danger">
+                                    <i class="fa-solid fa-circle-xmark"></i> Terjadi kesalahan saat menyimpan data. Cek koneksi atau Script URL.
+                                </div>
+                                <div id="loading-alert" class="alert alert-warning">
+                                    <i class="fa-solid fa-circle-notch fa-spin"></i> Sedang mengirim data ke sistem...
+                                </div>
+                            </div>
+
+                            <form id="violation-form">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                    <div class="form-group">
+                                        <label>Nama Lengkap Siswa</label>
+                                        <input type="text" name="nama_siswa" class="form-control" placeholder="Nama Lengkap" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>NIS / NISN</label>
+                                        <input type="text" name="nisn" class="form-control" placeholder="Nomor Induk Siswa" required>
+                                    </div>
+                                </div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                    <div class="form-group">
+                                        <label>Kelas</label>
+                                        <select class="form-control" name="kelas" id="select-kelas" required>
+                                            <option value="">Pilih Kelas</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Tanggal Kejadian</label>
+                                        <input type="date" name="tanggal" class="form-control" id="input-date" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Kategori Pelanggaran</label>
+                                    <select class="form-control" name="kategori" id="violation-category" required>
+                                        <option value="">Pilih Kategori</option>
+                                        <option value="Ringan">Ringan</option>
+                                        <option value="Sedang">Sedang</option>
+                                        <option value="Berat">Berat</option>
+                                        <option value="Sangat Berat">Sangat Berat</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Deskripsi Pelanggaran</label>
+                                    <textarea class="form-control" name="deskripsi" rows="3" placeholder="Jelaskan detail kejadian..." required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Sanksi Diberikan</label>
+                                    <select class="form-control" name="sanksi" id="assigned-sanction" required>
+                                        <option value="">Pilih Sanksi</option>
+                                    </select>
+                                </div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                                    <div class="form-group">
+                                        <label>Nama Pelapor</label>
+                                        <input type="text" name="nama_pelapor" class="form-control" placeholder="Nama Guru/Staf" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Jabatan Pelapor</label>
+                                        <select class="form-control" name="jabatan_pelapor" required>
+                                            <option value="Guru Mata Pelajaran">Guru Mata Pelajaran</option>
+                                            <option value="Guru Piket">Guru Piket</option>
+                                            <option value="Wali Kelas">Wali Kelas</option>
+                                            <option value="Guru BK">Guru BK</option>
+                                            <option value="Staf Kesiswaan">Staf Kesiswaan</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" id="submit-btn" class="btn btn-primary">
+                                    <span id="btn-text"><i class="fa-solid fa-paper-plane"></i> Kirim ke Spreadsheet</span>
+                                    <div class="spinner" id="btn-spinner"></div>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder tabs -->
+                    <div id="tab-data" class="tab-content">
+                        <div class="info-card">
+                            <h4><i class="fa-solid fa-database"></i> Database Pelanggaran Terkini</h4>
+                            <p>Data ini tersinkronisasi dengan Google Spreadsheet. Silakan buka file Spreadsheet Anda untuk melihat riwayat lengkap.</p>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nama Siswa</th>
+                                            <th>Kelas</th>
+                                            <th>Pelanggaran</th>
+                                            <th>Kategori</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Rizky Pratama</td>
+                                            <td>12.2</td>
+                                            <td>Atribut tidak lengkap</td>
+                                            <td><span class="badge bg-ringan">Ringan</span></td>
+                                            <td>Tercatat</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="tab-laporan" class="tab-content">
+                        <div class="info-card">
+                            <h4><i class="fa-solid fa-file-export"></i> Ekspor Laporan</h4>
+                            <p>Laporan dapat diekspor langsung melalui fitur "Download as PDF" pada Google Spreadsheet.</p>
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-logo-area">
+                <img src="https://smasa-magetan.sch.id/wp-content/uploads/2023/06/LOGO-SMA-NEGERI-1-MAGETAN-258x300.png" alt="SMASA">
+                <p>SMA Negeri 1 Magetan</p>
+                <p>"We Are The Leader Not Follower"</p>
+                <p><i class="fa-solid fa-location-dot"></i> Jl. Monginsidi No. 24, Magetan</p>
+            </div>
+            <div class="footer-links">
+                <h5>Tautan Cepat</h5>
+                <ul>
+                    <li><a href="#">Beranda</a></li>
+                    <li><a href="#">Visi & Misi</a></li>
+                    <li><a href="#">Akademik</a></li>
+                    <li><a href="#">OSIS SMASA</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Ekstrakurikuler</h5>
+                <ul>
+                    <li><a href="#">Pramuka (Sandi Smasa)</a></li>
+                    <li><a href="#">Basket (B-Smasa)</a></li>
+                    <li><a href="#">Pecinta Alam (Kripalas)</a></li>
+                    <li><a href="#">Paduan Suara (Smasa Voice)</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Kontak</h5>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-phone"></i> (0351) 895054</a></li>
+                    <li><a href="#"><i class="fa-solid fa-globe"></i> smasa-magetan.sch.id</a></li>
+                    <li><a href="#"><i class="fa-brands fa-instagram"></i> @smasamagetan</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            &copy; 2025 SMA Negeri 1 Magetan. All Rights Reserved. | We Are The Leader Not Follower
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * PENTING: Masukkan URL Web App dari Google Apps Script di sini
+         * Cara mendapatkan: Buka Spreadsheet > Extensions > Apps Script > Deploy > New Deployment > Web App
+         */
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBhtPwgiDxpjM6W8Ra9Np-Q4buPNth16-nf06vZoVo75PoxmY2npE1WLpGibkIw8A3Sg/exec"; 
+
+        // 1. Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mainNav = document.querySelector('nav ul');
+
+        mobileBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('show');
+            const icon = mobileBtn.querySelector('i');
+            if (mainNav.classList.contains('show')) {
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        });
+
+        // 2. Login System
+        const loginForm = document.getElementById('login-form');
+        const loginSection = document.getElementById('login-section');
+        const dashboardSection = document.getElementById('dashboard-section');
+        const heroSection = document.getElementById('home');
+        const alertBox = document.getElementById('login-alert');
+        const welcomeText = document.getElementById('welcome-text');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pass = document.getElementById('password').value;
+            const type = document.getElementById('user-type').value;
+
+            if (pass === "Magetan1") {
+                alertBox.style.display = "none";
+                loginSection.style.display = "none";
+                heroSection.style.display = "none";
+                dashboardSection.style.display = "block";
+                welcomeText.innerText = `Selamat Datang, ${type} SMASA`;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                alertBox.style.display = "block";
+                document.getElementById('password').value = "";
+            }
+        });
+
+        // 3. Logout
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            dashboardSection.style.display = "none";
+            loginSection.style.display = "block";
+            heroSection.style.display = "flex";
+            document.getElementById('password').value = "";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 4. Tab Navigation
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.menu-item').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            // Find the button that triggered this and make it active
+            const buttons = document.querySelectorAll('.menu-item');
+            buttons.forEach(btn => {
+                if(btn.getAttribute('onclick').includes(tabId)) btn.classList.add('active');
+            });
+        }
+
+        // 5. Populate Kelas Dropdown
+        const selectKelas = document.getElementById('select-kelas');
+        const grades = [10, 11, 12];
+        grades.forEach(grade => {
+            for (let i = 1; i <= 10; i++) {
+                const opt = document.createElement('option');
+                opt.value = `${grade}.${i}`;
+                opt.textContent = `Kelas ${grade}.${i}`;
+                selectKelas.appendChild(opt);
+            }
+        });
+
+        // 6. Set Default Date & Current Display
+        document.getElementById('input-date').valueAsDate = new Date();
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        // 7. Dynamic Sanksi
+        const catSelect = document.getElementById('violation-category');
+        const sanctionSelect = document.getElementById('assigned-sanction');
+        const sanksiMap = {
+            'Ringan': ['Peringatan Lisan', 'Catatan di Buku Tatib', 'Tugas Membersihkan Lingkungan'],
+            'Sedang': ['Peringatan Tertulis 1', 'Pemanggilan Orang Tua', 'Tugas Khusus'],
+            'Berat': ['Skorsing 1 Hari', 'Skorsing 3 Hari', 'Penahanan HP / Alat Elektronik'],
+            'Sangat Berat': ['Skorsing > 3 Hari', 'Rapat Dewan Guru & Orang Tua', 'Dikembalikan ke Orang Tua']
+        };
+
+        catSelect.addEventListener('change', () => {
+            sanctionSelect.innerHTML = '<option value="">Pilih Sanksi</option>';
+            const val = catSelect.value;
+            if (val && sanksiMap[val]) {
+                sanksiMap[val].forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s;
+                    opt.textContent = s;
+                    sanctionSelect.appendChild(opt);
+                });
+            }
+        });
+
+        // 8. Google Sheets Backend Integration
+        const violationForm = document.getElementById('violation-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnSpinner = document.getElementById('btn-spinner');
+        const btnText = document.getElementById('btn-text');
+        
+        const sAlert = document.getElementById('success-alert');
+        const eAlert = document.getElementById('error-alert');
+        const lAlert = document.getElementById('loading-alert');
+
+        violationForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!SCRIPT_URL) {
+                alert("URL Google Script belum diisi! Silakan konfigurasi variabel SCRIPT_URL di dalam kode.");
+                return;
+            }
+
+            // UI Feedback: Loading
+            submitBtn.disabled = true;
+            btnSpinner.style.display = "block";
+            btnText.style.opacity = "0.5";
+            sAlert.style.display = "none";
+            eAlert.style.display = "none";
+            lAlert.style.display = "block";
+
+            const formData = new FormData(violationForm);
+            
+            try {
+                // Mengirim data menggunakan fetch POST
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.result === 'success') {
+                    // Success UI
+                    lAlert.style.display = "none";
+                    sAlert.style.display = "block";
+                    violationForm.reset();
+                    document.getElementById('input-date').valueAsDate = new Date();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    throw new Error("Gagal menyimpan data");
+                }
+            } catch (error) {
+                // Error UI
+                lAlert.style.display = "none";
+                eAlert.style.display = "block";
+                console.error('Error!', error.message);
+            } finally {
+                // Reset Button
+                submitBtn.disabled = false;
+                btnSpinner.style.display = "none";
+                btnText.style.opacity = "1";
+            }
+        });
+
+        // 9. Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    mainNav.classList.remove('show');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
